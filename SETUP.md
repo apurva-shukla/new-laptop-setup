@@ -56,6 +56,29 @@
 2. Log in again: `claude` → `/login`, Codex, `gh auth login`, `gcloud auth login`, `modal token new` (or restore `~/.modal.toml`), 1Password, Raycast, Slack.
 3. App Store and IT-managed apps don't come from Homebrew: Keynote, Pages, Numbers, GarageBand, iMovie, Okta Verify, Falcon, Iru Self Service.
 
+## Google MCP servers (personal + work)
+
+Two OpenCode MCP servers, one repo and one build:
+
+| Instance | Account | Config dir | Chrome profile |
+|---|---|---|---|
+| `personal-google` | apurvashukla.nlsiu@gmail.com | `~/.config/personal-google-mcp` | `Profile 2` (Personal) |
+| `work-google` | apurva@modal.com | `~/.config/work-google-mcp` | `Profile 1` (Work) |
+
+They are the same binary (`personal-google-mcp/dist/index.js`) and differ only by `PERSONAL_GOOGLE_CONFIG_DIR` and `PERSONAL_GOOGLE_EXPECTED_EMAIL`. The server rejects any token whose email does not match its instance, so a wrong-account consent cannot poison the other instance.
+
+Install / repair:
+
+```sh
+scripts/setup-google-mcp.sh          # clones, builds, imports clients, writes opencode.json
+scripts/google-mcp-auth.sh personal  # consent in the Personal Chrome profile
+scripts/google-mcp-auth.sh work      # consent in the Work Chrome profile
+```
+
+Per-machine state lives in `~/.config/{personal,work}-google-mcp/`: `client.json` (OAuth client) and `credentials.env` (client secret + refresh token, mode 0600). Re-authorize on a new machine instead of copying `credentials.env`.
+
+Never point these entries at `/Users/<old-user>/...`; `setup-google-mcp.sh` writes `$HOME`-based paths, which is how the work-google server broke after the Air → Pro migration.
+
 ## Manual Install Apps (not available via Homebrew)
 
 - **DaVinci Resolve** - https://www.blackmagicdesign.com/products/davinciresolve
