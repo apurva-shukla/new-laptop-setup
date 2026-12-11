@@ -13,6 +13,7 @@ aerospace/raise-debug.log
 *.swp
 *.swo
 aerospace/topwin
+aerospace/SpaceHUD.app/
 __pycache__/
 
 # Downloaded upstream AeroSpace docs

@@ -82,6 +82,12 @@ mkdir -p "$CONFIG_HOME"
 mkdir -p "$HOME/Library/LaunchAgents"
 
 link_item "$REPO_DIR/aerospace" "$CONFIG_HOME/aerospace"
+
+# Compile the workspace-change HUD (spacehud.swift -> SpaceHUD.app).
+if command -v swiftc >/dev/null 2>&1; then
+  (cd "$REPO_DIR/aerospace" && ./build-spacehud.sh >/dev/null) \
+    || echo "warning: could not build the AeroSpace SpaceHUD"
+fi
 link_item "$REPO_DIR/ghostty" "$CONFIG_HOME/ghostty"
 link_item "$REPO_DIR/herdr/config.toml" "$CONFIG_HOME/herdr/config.toml"
 link_item "$REPO_DIR/herdr/config-gpui.local.toml" "$CONFIG_HOME/herdr/config-gpui.local.toml"

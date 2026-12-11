@@ -36,6 +36,14 @@ after-startup-command = [
   'exec-and-forget pkill -x borders; /opt/homebrew/bin/borders active_color=0xff00ff00 inactive_color=0x00000000 width=6.0 style=round',
 ]
 
+# Flash the workspace name in the top-right corner for ~2s on every switch.
+# The pill is a tiny Swift app; rebuild with ./build-spacehud.sh after edits.
+exec-on-workspace-change = [
+  '/bin/bash',
+  '-c',
+  '"$HOME"/.config/aerospace/SpaceHUD.app/Contents/MacOS/spacehud "$AEROSPACE_FOCUSED_WORKSPACE"',
+]
+
 [gaps]
 inner.horizontal = 4
 inner.vertical = 4

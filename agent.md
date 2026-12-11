@@ -22,6 +22,7 @@ Dotfiles and config for macOS dev environment. Idempotent bootstrap script symli
 
 ### AeroSpace (Window Management)
 - Workspaces and keybindings live in `aerospace/aerospace.toml`
+- Switching workspaces flashes a 2s pill in the top-right corner (`aerospace/spacehud.swift` -> `SpaceHUD.app`, wired via `exec-on-workspace-change`)
 
 ### tmux (Prefix: Ctrl+Space)
 - `prefix + i/j/k/l` — Navigate panes (up/left/down/right)
