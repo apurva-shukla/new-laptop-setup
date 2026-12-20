@@ -32,13 +32,13 @@ Set Raycast Dictate to Hyper Return (⌃⌥⇧⌘↩), paste to the active app, 
 leave Auto Submit disabled. Test in an empty TextEdit document first.
 
 - Tap A to start. Tap A again to finish and review.
-- Tap B while the recording pill is visible to finish and press Return
+- Tap B while the recording pill is visible to finish and submit
   after the paste. This can send messages or execute commands.
-- Without the pill, B immediately presses Return. Regular A and B keys
-  should still type letters.
+- Without the pill, B submits immediately. In both cases B sends ⌘Return
+  in Codex and plain Return elsewhere. Regular A and B keys still type letters.
 
 The helper recognizes Raycast's 120 × 36 point window at layer 101. If
-Raycast changes its UI, B may act like ordinary Return during recording.
+Raycast changes its UI, B may submit prematurely during recording.
 Check again after updates. Run `~/bin/foot-enter --test` for an idle check.
 For a recording test, temporarily append ` --test` to the BTT action.
 Test mode stops dictation but suppresses Return.

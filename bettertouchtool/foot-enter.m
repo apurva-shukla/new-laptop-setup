@@ -46,16 +46,26 @@ static void sendReturn(CGEventFlags flags) {
     }
 }
 
+static CGEventFlags submitFlags(NSString *bundleID) {
+    return [bundleID isEqualToString:@"com.openai.codex"] ? kCGEventFlagMaskCommand : 0;
+}
+
+static void submit(NSRunningApplication *app, BOOL test) {
+    if (!app || ![app isEqual:NSWorkspace.sharedWorkspace.frontmostApplication]) return;
+    CGEventFlags flags = submitFlags(app.bundleIdentifier);
+    if (test) puts(flags ? "would press Command+Return" : "would press Return");
+    else sendReturn(flags);
+}
+
 static int run(BOOL test) {
     pid_t ray = [NSRunningApplication runningApplicationsWithBundleIdentifier:
                  @"com.raycast.macos"].firstObject.processIdentifier;
+    NSRunningApplication *app = NSWorkspace.sharedWorkspace.frontmostApplication;
     if (!pill(ray)) {
-        if (test) puts("idle: would press Return");
-        else sendReturn(0);
+        submit(app, test);
         return 0;
     }
 
-    NSRunningApplication *app = NSWorkspace.sharedWorkspace.frontmostApplication;
     id field = focus();
     NSString *before = fieldValue(field);
     NSPasteboard *board = NSPasteboard.generalPasteboard;
@@ -82,8 +92,7 @@ static int run(BOOL test) {
             printf("pill=%d clipboard=%d changed=%d\n",visible,pasted,changed);
         if (pasted && changed && !visible) {
             if ([candidate isEqual:now]) {
-                if (test) puts("would submit");
-                else sendReturn(0);
+                submit(app, test);
                 return 0;
             }
             candidate = now;
