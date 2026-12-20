@@ -1,14 +1,17 @@
 # BetterTouchTool Setup
 
-## Before Reset - Export Your Preset
+## Back up the preset
 
-The preset is saved here, but you need to export it manually:
+After bootstrap, the `com.apurva.btt-export` LaunchAgent exports the Apurva preset
+and general settings hourly while BetterTouchTool is running. Git commits and
+pushes are manual. To capture changes immediately, run from the repo root
 
-1. Open BetterTouchTool
-2. Go to **Presets** (top left dropdown)
-3. Click **Export Preset**
-4. Save as `my-preset.bttpreset` in this folder
-5. Commit and push
+```sh
+bin/btt-export
+git diff -- bettertouchtool/my-preset.bttpreset
+git commit -m "Update BetterTouchTool preset" -- bettertouchtool/my-preset.bttpreset
+git push
+```
 
 ## After Reset - Import
 
@@ -20,6 +23,11 @@ The preset is saved here, but you need to export it manually:
 4. Go to **Presets** → **Import Preset**
 5. Select your `.bttpreset` file
    - Or from the CLI: `osascript -e 'tell application "BetterTouchTool" to import_preset "'"$PWD"'/my-preset.bttpreset"'`
+
+After importing, test that a regular keyboard types `b` and FootSwitch B sends
+Hyper Return (⌃⌥⇧⌘↩). If the pedal changes, re-record “FootSwitch B • Voice command”
+using the pedal and keep “Works on keyboards with same type as used for recording”
+selected under Trigger Conditions.
 
 ## License
 
