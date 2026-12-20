@@ -102,7 +102,7 @@ func makeOverlay(_ size: NSSize) -> NSPanel {
   p.ignoresMouseEvents = true
   return p
 }
-let mint = NSColor.systemMint
+let electricGreen = NSColor(srgbRed: 0.22, green: 1, blue: 0.08, alpha: 1)
 func show(_ p: NSPanel, _ r: CGRect) {
   p.setFrame(NSRect(x: r.minX, y: 1440 - r.maxY, width: r.width, height: r.height), display: true)
   p.orderFrontRegardless()
@@ -141,8 +141,8 @@ class UI: NSObject {
       controls.contentView!.addSubview(b)
     }
 
-    box.contentView!.layer!.borderWidth = 5
-    box.contentView!.layer!.borderColor = mint.cgColor
+    box.contentView!.layer!.borderWidth = 2
+    box.contentView!.layer!.borderColor = electricGreen.cgColor
     Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { _ in self.tick() }
     watch()
   }
@@ -182,7 +182,7 @@ class UI: NSObject {
     if idx < 0 {
       status.stringValue =
         profile == nil
-        ? "Ready • Start guided reading and follow the blue outline"
+        ? "Ready • Start guided reading and follow the green outline"
         : "Restore the calibrated layout or start guided reading"
       return
     }

@@ -1,6 +1,6 @@
 # Pedal Gaze
 
-Look at the desired app and check the mint outline. Tap FootSwitch A to
+Look at the desired app and check the electric green outline. Tap FootSwitch A to
 activate the outlined window and start Raycast Dictation. Moving your gaze
 alone leaves focus unchanged. A second A stops and pastes in place. B uses
 the existing [submit helper](../bettertouchtool/README.md).
@@ -22,9 +22,9 @@ head position, glasses reflections, and camera placement affect accuracy.
    direct A binding in the same preset, run `python3 pedal-gaze/connect.py`.
    The exported preset already contains the binding.
 3. Arrange one visible window per app in a tiled layout. Close System
-   Settings and choose Start guided reading. Read inside the blue outline
+   Settings and choose Start guided reading. Read inside the electric green outline
    and follow the spoken cues. The second pass checks accuracy. After
-   "Done", the mint outline is your predicted target.
+   "Done", the electric green outline is your predicted target.
 4. Test with A twice on an empty draft. Use the menu bar eye to pause,
    resume, or recalibrate. Pausing releases the camera. When no calibration
    matches, A uses ordinary dictation in the current app. Starting dictation

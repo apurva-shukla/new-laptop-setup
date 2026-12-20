@@ -54,8 +54,7 @@ extension UI {
     elapsed = 0
     let a = points[order[idx]]
     let name = a.name
-    status.stringValue = "Read " + name + "  •  Follow the blue outline"
-    box.contentView!.layer!.borderColor = NSColor.systemBlue.cgColor
+    status.stringValue = "Read " + name + "  •  Follow the green outline"
     show(box, a.region.insetBy(dx: 5, dy: 5))
     print("Read", name, idx + 1, "of", order.count)
     speak(name)
@@ -87,7 +86,6 @@ extension UI {
     samples = []
     current = -1
     box.orderOut(nil)
-    box.contentView!.layer!.borderColor = mint.cgColor
     message("Ready • A to focus and dictate")
     let saved = Profile(frames: points.map { $0.region }, model: model)
     profile = saved
