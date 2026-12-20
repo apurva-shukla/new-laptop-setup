@@ -31,7 +31,9 @@ use with Xcode Command Line Tools. Grant BetterTouchTool Accessibility access.
 Set Raycast Dictate to Hyper Return (⌃⌥⇧⌘↩), paste to the active app, and
 leave Auto Submit disabled. Test in an empty TextEdit document first.
 
-- Tap A to start. Tap A again to finish and review.
+- Tap A to start. With [Pedal Gaze](../pedal-gaze/README.md) running and
+  calibrated, A first focuses the highlighted app. Tap A again to finish
+  and review without moving focus.
 - Tap B while the recording pill is visible to finish and submit
   after the paste. This can send messages or execute commands.
 - Without the pill, B submits immediately. In both cases B sends ⌘Return

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>com.apurva.pedal-gaze</string>
+<key>CFBundleName</key><string>Pedal Gaze</string>
+<key>CFBundleExecutable</key><string>PedalGaze</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>LSUIElement</key><true/>
+<key>NSCameraUsageDescription</key><string>Estimate which app you are looking at while the FootSwitch is connected. Video stays in memory on this Mac.</string>
+</dict></plist>

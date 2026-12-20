@@ -249,13 +249,13 @@
           "BTTAutoAdaptToKeyboardLayout" : 0,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1797796333.281512,
+              "BTTLastUpdatedAt" : 1797799454.5351958,
               "BTTTriggerParentUUID" : "A05BA7C9-50F2-4686-B603-71EAF93CD0B2",
               "BTTIsPureAction" : true,
               "BTTUUID" : "2553BB97-BEF3-45ED-A830-9DEE3A5885CA",
-              "BTTPredefinedActionType" : 264,
-              "BTTPredefinedActionName" : "",
-              "BTTShortcutToSend" : "55,56,58,59,36",
+              "BTTPredefinedActionType" : 137,
+              "BTTPredefinedActionName" : "Execute Terminal Command (Async, non-blocking)",
+              "BTTTerminalCommand" : "/usr/bin/pkill -USR1 -u \"$(/usr/bin/id -u)\" -x PedalGaze || /usr/bin/osascript -e 'tell application \"BetterTouchTool\" to trigger_action \"{\\\"BTTPredefinedActionType\\\": 264, \\\"BTTShortcutToSend\\\": \\\"55,56,58,59,36\\\"}\"'",
               "BTTOrder" : 0
             }
           ],
