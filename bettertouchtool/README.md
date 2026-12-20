@@ -24,9 +24,13 @@ git push
 5. Select your `.bttpreset` file
    - Or from the CLI: `osascript -e 'tell application "BetterTouchTool" to import_preset "'"$PWD"'/my-preset.bttpreset"'`
 
-After importing, test that a regular keyboard types `b` and FootSwitch B sends
-Hyper Return (⌃⌥⇧⌘↩). If the pedal changes, re-record “FootSwitch B • Voice command”
-using the pedal and keep “Works on keyboards with same type as used for recording”
+After importing, test in a blank text document. The regular keyboard should
+type `a` and `b`. FootSwitch A sends Hyper Return (⌃⌥⇧⌘↩) for voice commands.
+FootSwitch B sends plain Return in every app, so it can submit messages or
+run terminal commands.
+
+If you replace the pedal, re-record both FootSwitch shortcuts with the new
+pedal. Keep “Works on keyboards with same type as used for recording”
 selected under Trigger Conditions.
 
 ## License

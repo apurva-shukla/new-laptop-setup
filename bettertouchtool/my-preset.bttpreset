@@ -241,8 +241,8 @@
           "BTTShortcutScope" : 1,
           "BTTShortcutKeyboardType" : 13907,
           "BTTTriggerOnDown" : 1,
-          "BTTLayoutIndependentChar" : "b",
-          "BTTShortcutKeyCode" : 11,
+          "BTTLayoutIndependentChar" : "a",
+          "BTTShortcutKeyCode" : 0,
           "BTTShortcutAdvancedModifierKeys" : "0",
           "BTTShortcutModifierKeys" : 0,
           "BTTOrder" : 0,
@@ -263,7 +263,7 @@
             "BTTKeyboardShortcutTapHold" : true,
             "BTTKeyboardShortcutTapHoldAutomatic" : true
           },
-          "BTTGestureNotes" : "FootSwitch B • Voice command",
+          "BTTGestureNotes" : "FootSwitch A • Voice command",
           "BTTTriggerConfig" : {
             "BTTKeyboardShortcutTapHold" : true,
             "BTTKeyboardShortcutScope" : 1
@@ -289,6 +289,41 @@
               "BTTOrder" : 17
             }
           ]
+        },
+        {
+          "BTTLastUpdatedAt" : 1797796625.113029,
+          "BTTTriggerType" : 0,
+          "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID" : "FB48F405-6AF8-4096-BC6E-18BD16709FB2",
+          "BTTShortcutScope" : 1,
+          "BTTShortcutKeyboardType" : 13907,
+          "BTTTriggerOnDown" : 1,
+          "BTTLayoutIndependentChar" : "b",
+          "BTTShortcutKeyCode" : 11,
+          "BTTShortcutModifierKeys" : 0,
+          "BTTOrder" : 0,
+          "BTTAutoAdaptToKeyboardLayout" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1797796625.113507,
+              "BTTTriggerParentUUID" : "FB48F405-6AF8-4096-BC6E-18BD16709FB2",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "3FFDD04E-4503-42F2-A541-36001B1D8267",
+              "BTTPredefinedActionType" : 264,
+              "BTTPredefinedActionName" : "",
+              "BTTShortcutToSend" : "36",
+              "BTTOrder" : 0
+            }
+          ],
+          "BTTAdditionalDataJSON" : {
+            "BTTKeyboardShortcutTapHold" : true,
+            "BTTKeyboardShortcutTapHoldAutomatic" : true
+          },
+          "BTTGestureNotes" : "FootSwitch B • Enter",
+          "BTTTriggerConfig" : {
+            "BTTKeyboardShortcutTapHold" : true,
+            "BTTKeyboardShortcutScope" : 1
+          }
         },
         {
           "BTTLastUpdatedAt" : 1797190770.2063909,
