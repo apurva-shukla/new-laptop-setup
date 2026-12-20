@@ -31,3 +31,7 @@ Edit profile arrays in `switch-audio-profile.sh` to set device priority order.
 - `mobile`
 
 The first available device in each list is selected.
+
+## Raycast Dictation
+
+See [Studio Lav](studio-lav/README.md) for the automatic USB lavalier filter.

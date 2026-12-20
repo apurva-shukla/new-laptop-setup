@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>StudioLav</string>
+<key>CFBundleIdentifier</key><string>com.apurva.studio-lav</string>
+<key>CFBundleName</key><string>Studio Lav</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSUIElement</key><true/>
+<key>NSMicrophoneUsageDescription</key><string>Filter the connected studio USB lavalier for dictation through BlackHole. No audio is saved.</string>
+</dict></plist>
