@@ -24,10 +24,29 @@ git push
 5. Select your `.bttpreset` file
    - Or from the CLI: `osascript -e 'tell application "BetterTouchTool" to import_preset "'"$PWD"'/my-preset.bttpreset"'`
 
-After importing, test in a blank text document. The regular keyboard should
-type `a` and `b`. FootSwitch A sends Hyper Return (⌃⌥⇧⌘↩) for voice commands.
-FootSwitch B sends plain Return in every app, so it can submit messages or
-run terminal commands.
+## FootSwitch and Raycast Dictation
+
+Run the repo bootstrap to link `~/bin/foot-enter`. The helper builds on first
+use with Xcode Command Line Tools. Grant BetterTouchTool Accessibility access.
+Set Raycast Dictate to Hyper Return (⌃⌥⇧⌘↩), paste to the active app, and
+leave Auto Submit disabled. Test in an empty TextEdit document first.
+
+- Tap A to start. Tap A again to finish and review.
+- Tap B while the recording pill is visible to finish and press Return
+  after the paste. This can send messages or execute commands.
+- Without the pill, B immediately presses Return. Regular A and B keys
+  should still type letters.
+
+The helper recognizes Raycast's 120 × 36 point window at layer 101. If
+Raycast changes its UI, B may act like ordinary Return during recording.
+Check again after updates. Run `~/bin/foot-enter --test` for an idle check.
+For a recording test, temporarily append ` --test` to the BTT action.
+Test mode stops dictation but suppresses Return.
+
+During recording the helper waits up to 15 seconds for the pill to disappear,
+a clipboard change, and a stable change in the same focused text field.
+If focus moves or the field cannot be read, review the paste and press B
+manually. The helper exits after each press and does not save dictated text.
 
 If you replace the pedal, re-record both FootSwitch shortcuts with the new
 pedal. Keep “Works on keyboards with same type as used for recording”

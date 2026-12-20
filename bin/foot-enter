@@ -1,0 +1,13 @@
+#!/bin/bash
+# Called only by the FootSwitch B action in BetterTouchTool.
+set -eu
+src="$(dirname "$(readlink -f "$0")")/../bettertouchtool/foot-enter.m"
+cache="$HOME/Library/Caches/com.apurva.foot-enter"
+mkdir -p "$cache"
+if [[ ! -x "$cache/enter" || "$src" -nt "$cache/enter" ]]; then
+  tmp=$(mktemp "$cache/build.XXXXXX")
+  trap 'rm -f "$tmp"' EXIT
+  /usr/bin/clang -fobjc-arc -framework Cocoa "$src" -o "$tmp"
+  mv "$tmp" "$cache/enter"
+fi
+exec "$cache/enter" "$@"

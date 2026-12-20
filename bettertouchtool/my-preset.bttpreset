@@ -305,13 +305,13 @@
           "BTTAutoAdaptToKeyboardLayout" : 0,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1797796625.113507,
+              "BTTLastUpdatedAt" : 1797796969.4640169,
               "BTTTriggerParentUUID" : "FB48F405-6AF8-4096-BC6E-18BD16709FB2",
               "BTTIsPureAction" : true,
               "BTTUUID" : "3FFDD04E-4503-42F2-A541-36001B1D8267",
-              "BTTPredefinedActionType" : 264,
-              "BTTPredefinedActionName" : "",
-              "BTTShortcutToSend" : "36",
+              "BTTPredefinedActionType" : 137,
+              "BTTPredefinedActionName" : "Execute Terminal Command (Async, non-blocking)",
+              "BTTTerminalCommand" : "\"$HOME/bin/foot-enter\"",
               "BTTOrder" : 0
             }
           ],
