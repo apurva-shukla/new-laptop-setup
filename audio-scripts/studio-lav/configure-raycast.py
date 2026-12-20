@@ -40,6 +40,8 @@ try:
     write(excluded, "-array", *blocked)
     write(system, "-bool", "false")
     write(selected, "-string", studio)
+    # A disconnected aggregate can leave Raycast reusing an invalid stream.
+    write("RaycastDictationMicrophoneWarmMode", "-string", "off")
 finally:
     if restart:
         sp.run(["open", "-g", "-a", "Raycast"], check=True)

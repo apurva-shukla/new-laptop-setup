@@ -24,7 +24,9 @@ not change macOS input or output defaults.
 3. From this folder run `./install.sh`. Allow microphone access for Studio Lav.
    Check `tail ~/Library/Logs/StudioLav.log` for the ready message.
 4. In Raycast Settings → Dictation → Microphone, turn off Use System Default,
-   move Studio Lav to the top and exclude BlackHole 2ch. Alternatively run
+   move Studio Lav to the top and exclude BlackHole 2ch. Set Keep Microphone
+   Warm to Off so Raycast opens a fresh stream after device changes.
+   Alternatively run
    `python3 configure-raycast.py` once. It restarts Raycast and writes these
    preferences directly. Verify the order after Raycast updates.
 5. Test dictation, unplug the lav, and verify the next available mic takes over.
