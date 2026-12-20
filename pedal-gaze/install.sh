@@ -11,7 +11,7 @@ mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
 if [[ ! -x "$app/Contents/MacOS/PedalGaze" || "${1:-}" == --rebuild ]]; then
   mkdir -p "$scratch/Pedal Gaze.app/Contents/MacOS"
   cp Info.plist "$scratch/Pedal Gaze.app/Contents/"
-  swiftc -swift-version 5 -O *.swift -o "$scratch/Pedal Gaze.app/Contents/MacOS/PedalGaze"
+  swiftc -target arm64-apple-macosx15.0 -swift-version 5 -O *.swift -o "$scratch/Pedal Gaze.app/Contents/MacOS/PedalGaze"
   codesign --force --sign - "$scratch/Pedal Gaze.app"
   launchctl bootout "$domain/$label" 2>/dev/null || true
   mkdir -p "$app"
