@@ -111,8 +111,11 @@ func show(_ p: NSPanel, _ r: CGRect) {
 class UI: NSObject {
   var cam: Cam?
   var paused = false, sleeping = false, requestedCamera = false, requestedAX = false
-  var profile = Profile.load()
-  let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+  var profiles = Profile.all()
+  var activeFrames = [CGRect]()
+  let detail = NSMenuItem(title: "Starting", action: nil, keyEquivalent: "")
+  var menuState = ""
+  let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
 
   let controls = makeOverlay(NSSize(width: 560, height: 62)), box = makeOverlay(.zero)
   let status = NSTextField(labelWithString: "Starting camera…")
@@ -153,8 +156,9 @@ class UI: NSObject {
     guard cam != nil, !busy, !recording() else { return }
     show(controls, CGRect(x: 350, y: 42, width: 560, height: 62))
     var seen = Set<pid_t>()
-    points = targets().filter { seen.insert($0.pid).inserted }.map { Aim(window: $0) }
-    guard !points.isEmpty else { return }
+    let visible = targets().filter { seen.insert($0.pid).inserted }.map { Aim(window: $0) }
+    guard !visible.isEmpty else { return }
+    points = visible
     order = Array(points.indices)
     if points.count > 1 { order += Array(points.indices.dropFirst()) + [0] }
     rows = Array(repeating: [], count: points.count)
@@ -181,9 +185,9 @@ class UI: NSObject {
     lastValid = now
     if idx < 0 {
       status.stringValue =
-        profile == nil
+        profiles.isEmpty
         ? "Ready • Start guided reading and follow the green outline"
-        : "Restore the calibrated layout or start guided reading"
+        : "New window layout • Start guided reading to save it"
       return
     }
     if idx < order.count {
@@ -287,7 +291,7 @@ class UI: NSObject {
   }
 }
 if CommandLine.arguments.contains("--check") {
-  print("FootSwitch", pluggedIn(), "profile", Profile.load()?.frames.count ?? 0)
+  print("FootSwitch", pluggedIn(), "profile", Profile.all().map { $0.frames.count })
   exit(0)
 }
 let app = NSApplication.shared

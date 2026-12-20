@@ -23,6 +23,9 @@ let windows = frames.enumerated().map { Target(pid: Int32($0.offset+10), frame:$
 precondition(restored.resolve(windows.reversed())?.map{$0.window.pid} == [10,11,12])
 precondition(restored.resolve(Array(windows.dropFirst())) == nil)
 precondition(restored.resolve([]) == nil)
+let other=Profile(frames:[frames[1]],model:model)
+precondition(restored.updating([other,restored]).count == 2)
+precondition(restored.updating([restored]).count == 1)
 print("Profile round trip, scoring and layout checks passed")
 SWIFT
 swiftc -swift-version 5 -warnings-as-errors fields.swift guide.swift lifecycle.swift pedal.swift profile.swift "$dir/main.swift" -o "$dir/test"

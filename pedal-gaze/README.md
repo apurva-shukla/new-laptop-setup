@@ -25,7 +25,7 @@ head position, glasses reflections, and camera placement affect accuracy.
    Settings and choose Start guided reading. Read inside the electric green outline
    and follow the spoken cues. The second pass checks accuracy. After
    "Done", the electric green outline is your predicted target.
-4. Test with A twice on an empty draft. Use the menu bar eye to pause,
+4. Test with A twice on an empty draft. Use the Gaze menu to pause,
    resume, or recalibrate. Pausing releases the camera. When no calibration
    matches, A uses ordinary dictation in the current app. Starting dictation
    during calibration is disabled.
@@ -34,12 +34,19 @@ head position, glasses reflections, and camera placement affect accuracy.
 
 The login agent checks for the desk and pedal once per second. It releases
 the camera on unplug and waits for the pedal to return. Video stays in
-memory. A single calibration of window geometry, averaged landmark features
-and scales lives in
-`~/Library/Application Support/Pedal Gaze/calibration-v1.json`.
-Recalibration replaces that file. The model maps screen regions to whichever
-apps occupy them after login. Restore the calibrated layout if the setup bar
-reappears. Removing the file while stopped resets calibration.
+memory. The **Gaze** menu shows a green eye during tracking. Open it to
+see the target app. A label explains other states, including **Access**
+for Accessibility permission and **Calibrate** for an unfamiliar layout.
+If the outline disappears after moving windows, restore the previous
+arrangement or choose **Gaze → Calibrate** to teach it a new one.
+
+Each layout keeps its own window geometry, averaged landmark features and
+scales. Calibration stays local in
+`~/Library/Application Support/Pedal Gaze/layouts-v1.json`. The first launch
+also reads the original `calibration-v1.json` if there is no layout library.
+The app matches positions when windows move or apps restart. Recalibrating
+updates just the matching layout. To reset everything, move both files out
+of that folder while the service is stopped.
 
 ## Maintenance
 

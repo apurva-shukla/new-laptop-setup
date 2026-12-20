@@ -19,21 +19,38 @@ struct Profile: Codable {
     .appendingPathComponent("Library/Application Support/Pedal Gaze")
   static let file = folder.appendingPathComponent("calibration-v1.json")
 
-  func save() throws {
+  static let library = folder.appendingPathComponent("layouts-v1.json")
+
+  var valid: Bool {
+    !frames.isEmpty && frames.count == model.data.count && model.scale.count == 7
+      && model.scale.allSatisfy { $0 > 0 }
+      && model.data.allSatisfy { !$0.isEmpty && $0.allSatisfy { $0.count == 7 } }
+  }
+
+  static func all() -> [Profile] {
+    if let data = try? Data(contentsOf: library),
+      let saved = try? JSONDecoder().decode([Profile].self, from: data),
+      !saved.isEmpty && saved.allSatisfy({ $0.valid })
+    {
+      return saved
+    }
+    guard let data = try? Data(contentsOf: file),
+      let old = try? JSONDecoder().decode(Profile.self, from: data), old.valid
+    else { return [] }
+    return [old]
+  }
+
+  func updating(_ profiles: [Profile]) -> [Profile] {
+    let regions = frames.map { Target(pid: 0, frame: $0, name: "") }
+    return [self]
+      + profiles.filter { $0.frames.count != frames.count || $0.resolve(regions) == nil }
+  }
+
+  static func save(_ profiles: [Profile]) throws {
     try FileManager.default.createDirectory(
       at: Self.folder, withIntermediateDirectories: true,
       attributes: [.posixPermissions: 0o700])
-    try JSONEncoder().encode(self).write(to: Self.file, options: .atomic)
-  }
-
-  static func load() -> Profile? {
-    guard let raw = try? Data(contentsOf: file),
-      let profile = try? JSONDecoder().decode(Profile.self, from: raw),
-      !profile.frames.isEmpty, profile.frames.count == profile.model.data.count,
-      profile.model.scale.count == 7, profile.model.scale.allSatisfy({ $0 > 0 }),
-      profile.model.data.allSatisfy({ !$0.isEmpty && $0.allSatisfy { $0.count == 7 } })
-    else { return nil }
-    return profile
+    try JSONEncoder().encode(profiles).write(to: Self.library, options: .atomic)
   }
 
   // Bind geometry to live windows on every launch. PIDs and app names are ephemeral.

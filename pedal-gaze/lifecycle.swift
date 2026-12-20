@@ -4,6 +4,13 @@ import Cocoa
 extension UI {
   func watch() {
     let menu = NSMenu()
+    menu.addItem(detail)
+    menu.addItem(.separator())
+    menu.addItem(
+      withTitle: "Accessibility Settings…", action: #selector(accessSettings), keyEquivalent: ""
+    ).target = self
+    item.button?.imagePosition = .imageLeading
+    item.button?.title = " Gaze"
     menu.addItem(withTitle: "Calibrate", action: #selector(calibrate), keyEquivalent: "").target =
       self
     menu.addItem(withTitle: "Pause tracking", action: #selector(togglePause(_:)), keyEquivalent: "")
@@ -34,6 +41,27 @@ extension UI {
     refresh()
   }
 
+  @objc func accessSettings() {
+    if let url = URL(
+      string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
+    {
+      NSWorkspace.shared.open(url)
+    }
+  }
+
+  func indicate(_ state: String, _ reason: String, live: Bool = false) {
+    let title = "Gaze" + (state.isEmpty ? "" : " · " + state)
+    guard menuState != title + reason else { return }
+    menuState = title + reason
+    detail.title = reason
+    item.button?.toolTip = reason
+    item.button?.title = " " + title
+    let symbol = live ? "eye.fill" : (paused ? "pause.circle" : "eye.slash")
+    let image = NSImage(systemSymbolName: symbol, accessibilityDescription: "Pedal Gaze")?
+      .withSymbolConfiguration(.init(paletteColors: [live ? electricGreen : NSColor.labelColor]))
+    item.button?.image = image
+  }
+
   func refresh() {
     let connected = pluggedIn()
     let displays = NSScreen.screens.map(\.frame)
@@ -47,7 +75,11 @@ extension UI {
         resetPreview()
         NSLog("Camera released")
       }
-      item.button?.toolTip = paused ? "Paused" : "Waiting for FootSwitch and desk displays"
+      indicate(
+        paused ? "Paused" : "Idle",
+        paused
+          ? "Tracking paused"
+          : (!connected ? "Waiting for FootSwitch" : "Waiting for desk displays"))
       return
     }
     if let camera = cam, camera.disconnected {
@@ -65,25 +97,36 @@ extension UI {
         return
       case .authorized: break
       default:
-        item.button?.toolTip = "Allow camera access for Pedal Gaze"
+        indicate("Camera", "Allow camera access for Pedal Gaze")
         return
       }
       let camera = Cam()
       guard camera.begin() else {
-        item.button?.toolTip = "Waiting for Insta360 Link 2C"
+        indicate("Camera", "Waiting for Insta360 Link 2C")
         return
       }
       cam = camera
-      item.button?.toolTip = "Pedal Gaze • tracking"
+
       NSLog("Camera started")
       if !AXIsProcessTrusted() && !requestedAX {
         requestedAX = true
         _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
       }
     }
-    if idx >= 0 && idx < order.count { return }
-    if let saved = profile, let resolved = saved.resolve(targets()) {
-      if idx < 0 {
+    if idx >= 0 && idx < order.count {
+      indicate("Setup", "Guided reading in progress")
+      return
+    }
+    let live = targets()
+    let match = profiles.sorted { $0.frames.count > $1.frames.count }.first {
+      $0.resolve(live) != nil
+    }
+    if let saved = match, let resolved = saved.resolve(live) {
+      if idx < 0 || activeFrames != saved.frames {
+        activeFrames = saved.frames
+        current = -1
+        samples = []
+        box.orderOut(nil)
         model = saved.model
         order = []
         idx = 0
@@ -91,8 +134,16 @@ extension UI {
         NSLog("Restored %ld calibrated regions", resolved.count)
       }
       points = resolved
+      if !AXIsProcessTrusted() {
+        indicate("Access", "Enable Pedal Gaze in Accessibility")
+      } else if current < 0 || now - lastValid > 0.5 {
+        indicate("Searching", "Waiting for a clear view of your face")
+      } else {
+        indicate("", "Tracking • " + points[current].name, live: true)
+      }
     } else {
       if idx >= 0 { resetPreview() }
+      indicate("Calibrate", "No saved calibration matches the visible windows")
       show(controls, CGRect(x: 350, y: 42, width: 560, height: 62))
     }
   }

@@ -88,10 +88,11 @@ extension UI {
     box.orderOut(nil)
     message("Ready • A to focus and dictate")
     let saved = Profile(frames: points.map { $0.region }, model: model)
-    profile = saved
+    profiles = saved.updating(profiles)
+    activeFrames = saved.frames
     rows = []
     do {
-      try saved.save()
+      try Profile.save(profiles)
       NSLog("Saved %ld calibrated regions", points.count)
       controls.orderOut(nil)
       speak("Done. Pedal ready.")
