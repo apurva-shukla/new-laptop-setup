@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""Refresh a reviewable Raycast snapshot from the local Raycast MCP server."""
+
+import http.client
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import tomllib
+import plistlib
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1] / "raycast"
+HOME = Path.home()
+
+
+class Raycast:
+    def __init__(self):
+        config = HOME / ".codex/config.toml"
+        with config.open("rb") as f:
+            server = tomllib.load(f)["mcp_servers"]["raycast"]
+        if server["url"] != "http://127.0.0.1:8267/mcp":
+            raise ValueError("Unexpected MCP endpoint")
+        self.headers = {
+            "Authorization": server["http_headers"]["Authorization"],
+            "Content-Type": "application/json",
+            "Accept": "application/json, text/event-stream",
+        }
+        self.seq = 0
+        result = self.rpc(
+            "initialize",
+            {
+                "protocolVersion": "2025-06-18",
+                "clientInfo": {"name": "raycast-export", "version": "1"},
+                "capabilities": {},
+            },
+        )
+        self.headers["MCP-Protocol-Version"] = result["protocolVersion"]
+        self.rpc("notifications/initialized", {}, notify=True)
+
+    def rpc(self, method, params, notify=False):
+        self.seq += 1
+        body = {"jsonrpc": "2.0", "method": method, "params": params}
+        if not notify:
+            body["id"] = self.seq
+        # No proxies, redirects or shell arguments containing authorization data.
+        conn = http.client.HTTPConnection("127.0.0.1", 8267, timeout=20)
+        try:
+            conn.request("POST", "/mcp", json.dumps(body), self.headers)
+            response = conn.getresponse()
+            if response.status not in (200, 202, 204):
+                raise RuntimeError(f"HTTP {response.status}")
+            if sid := response.getheader("Mcp-Session-Id"):
+                self.headers["Mcp-Session-Id"] = sid
+            if notify:
+                return
+            if "text/event-stream" in response.getheader("Content-Type", ""):
+                for line in response:
+                    if line.startswith(b"data:"):
+                        answer = json.loads(line[5:])
+                        if answer.get("id") == self.seq:
+                            break
+                else:
+                    raise RuntimeError("Missing response")
+            else:
+                answer = json.load(response)
+            return answer["result"]
+        finally:
+            conn.close()
+
+    def pages(self, name, key, **kw):
+        args = dict(kw, limit=200)
+        seen = set()
+        while True:
+            r = self.rpc("tools/call", {"name": name, "arguments": args})
+            if r.get("isError"):
+                raise RuntimeError(name)
+            result = json.loads(r["content"][0]["text"])
+            yield from result[key]
+            if not result["hasMore"]:
+                return
+            cursor = result["nextCursor"]
+            if not cursor or cursor in seen:
+                raise ValueError("Pagination failed")
+            seen.add(cursor)
+            args["cursor"] = cursor
+
+
+def write_snapshot(path, data):
+    payload = (
+        json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+    ).encode()
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if path.exists() and path.read_bytes() == payload:
+        return
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+        temp = Path(f.name)
+        try:
+            f.write(payload)
+            f.flush()
+            os.replace(temp, path)
+        finally:
+            temp.unlink(missing_ok=True)
+
+
+def collect(client):
+    def settings(tier):
+        return list(
+            client.pages(
+                "raycast-settings__search-settings", "settings", query="", tier=tier
+            )
+        )
+
+    general = settings("general")
+    internal = settings("internal-extension")
+    commands = settings("command")
+    extensions = list(client.pages("store__get-installed-extensions", "extensions"))
+    styles = list(client.pages("dictation__list-dictation-styles", "styles"))
+    if not general or not internal or not commands:
+        raise ValueError("Incomplete settings")
+    public = {
+        "general": {},
+        "extensions": sorted(
+            e["handle"] + "/" + e["name"]
+            for e in extensions
+            if not e["developmentCopy"]
+        ),
+        "commands": {},
+    }
+    private = {
+        "customStyles": [
+            {
+                k: s[k]
+                for k in (
+                    "name",
+                    "instructions",
+                    "applicationIds",
+                    "websiteHosts",
+                    "tags",
+                )
+            }
+            for s in styles
+            if s["kind"] != "builtIn"
+        ],
+        "dictation": {},
+        "commands": {},
+    }
+    # Raycast keeps these Mac-specific preferences outside the MCP settings list.
+    prefs = plistlib.loads(
+        subprocess.check_output(
+            ["/usr/bin/defaults", "export", "com.raycast.macos", "-"],
+            stderr=subprocess.DEVNULL,
+        )
+    )
+    for setting in ("MicrophoneWarmMode", "UseSystemDefaultInput"):
+        key = "RaycastDictation" + setting
+        if key in prefs:
+            public.setdefault("dictation", {})[setting] = prefs[key]
+    for setting in (
+        "InputDevicePriorityOrder",
+        "ExcludedInputDeviceIDs",
+        "SelectedInputDeviceID",
+    ):
+        key = "RaycastDictation" + setting
+        if key in prefs:
+            private["dictation"][setting] = prefs[key]
+    for x in general + internal:
+        group, _, key = x["id"].rpartition(":")
+        value = x["currentValue"]
+        if group == "general":
+            section = "general"
+        elif group in (
+            "ext-pref:e:r:clipboard-history",
+            "ext-pref:e:r:dictation",
+            "ext-pref:e:r:window-management",
+        ):
+            section = group.split(":")[-1]
+        else:
+            continue
+        if x["valueType"] in ("boolean", "enum", "hotkey") and isinstance(
+            value, (str, int, float, bool, type(None))
+        ):
+            public.setdefault(section, {})[key] = value
+        elif section == "dictation" and key in (
+            "customInstructions",
+            "customVocabulary",
+            "builtinStyleFilters",
+            "submitKeyword",
+        ):
+            private["dictation"][key] = value
+    if (
+        "customVocabulary" not in private["dictation"]
+        or "globalHotkey" not in public["general"]
+    ):
+        raise ValueError("Missing settings")
+    for x in commands:
+        command, _, kind = x["id"].rpartition(":")
+        v = x["currentValue"]
+        if kind not in ("alias", "hotkey") or not v or v == "(none)":
+            continue
+        entry = private["commands"].setdefault(
+            command,
+            {
+                "name": x["title"].rsplit(" ", 1)[0],
+                "group": x["group"].removeprefix("Commands / "),
+            },
+        )
+        entry[kind] = v
+    if not private["commands"]:
+        raise ValueError("No active command bindings")
+    for entry in private["commands"].values():
+        label = entry["group"] + " / " + entry["name"]
+        if "?" in entry.get("hotkey", ""):
+            entry["unresolvedKey"] = True
+        if label in public["commands"]:
+            raise ValueError("Duplicate command labels")
+        public["commands"][label] = {
+            k: v for k, v in entry.items() if k in ("alias", "hotkey", "unresolvedKey")
+        }
+    return public, private
+
+
+def main():
+    public, private = collect(Raycast())
+    write_snapshot(
+        HOME / "Library/Application Support/Raycast Backup/private.json", private
+    )
+    write_snapshot(ROOT / "settings.json", public)
+    n = sum("hotkey" in e for e in public["commands"].values())
+    a = sum("alias" in e for e in public["commands"].values())
+    print(
+        f"Raycast: {n} command hotkeys, {a} aliases, {len(public['extensions'])} extensions"
+    )
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        sys.exit(
+            f"Raycast export failed ({type(exc).__name__}). Check local MCP availability and configuration."
+        )

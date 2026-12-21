@@ -18,3 +18,7 @@ __pycache__/
 
 # Downloaded upstream AeroSpace docs
 aerospace/docs/
+
+# Local Raycast exports
+*.rayconfig
+raycast/private*.json

@@ -1,0 +1,244 @@
+{
+  "clipboard-history": {
+    "historyDuration": "P6M",
+    "ocrLevel": null,
+    "textRecognitionEnabled": true
+  },
+  "commands": {
+    "AI / AI Chat": {
+      "hotkey": "⇧⌃⌥⌘1"
+    },
+    "AI / Ask About Webpage": {
+      "alias": "ask"
+    },
+    "AI / Ask Selected Text": {
+      "hotkey": "⇧⌃⌥⌘↓"
+    },
+    "AI / Summarize Webpage": {
+      "alias": "summ"
+    },
+    "AI / Write for Slack": {
+      "hotkey": "⌃⌥⇧⌘?",
+      "unresolvedKey": true
+    },
+    "AI / apurva style": {
+      "hotkey": "⌃⌥⇧⌘?",
+      "unresolvedKey": true
+    },
+    "AI / copywriter": {
+      "alias": "copy",
+      "hotkey": "⇧⌃⌥⌘?",
+      "unresolvedKey": true
+    },
+    "AI / eli5": {
+      "hotkey": "⌃⌥⇧⌘5"
+    },
+    "Applications / ChatGPT": {
+      "hotkey": "⌃⌥⇧⌘E"
+    },
+    "Applications / Devin": {
+      "hotkey": "⌃⌥⇧⌘V"
+    },
+    "Applications / Google Chrome": {
+      "hotkey": "⇧⌃⌥⌘C"
+    },
+    "Applications / Grok Bot": {
+      "hotkey": "⌃⌥⇧⌘G"
+    },
+    "Applications / Messages": {
+      "hotkey": "⌃⌥⇧⌘M"
+    },
+    "Applications / Notion": {
+      "hotkey": "⇧⌃⌥⌘N"
+    },
+    "Applications / Reminders": {
+      "hotkey": "⇧⌃⌥⌘R"
+    },
+    "Applications / Rex": {
+      "hotkey": "⌃⌥⇧⌘T"
+    },
+    "Applications / Slack": {
+      "hotkey": "⌃⌥⇧⌘S"
+    },
+    "Applications / System Settings": {
+      "alias": "system"
+    },
+    "Applications / WhatsApp": {
+      "hotkey": "⇧⌃⌥⌘W"
+    },
+    "Browser / Ask Browser": {
+      "alias": "@brow"
+    },
+    "Clipboard History / Ask Clipboard": {
+      "hotkey": "⌃⌥⇧⌘?",
+      "unresolvedKey": true
+    },
+    "Clipboard History / Clipboard History": {
+      "hotkey": "⇧⌃⌥⌘?",
+      "unresolvedKey": true
+    },
+    "Clipboard History / Paste Sequentially": {
+      "hotkey": "⌥⌘V"
+    },
+    "Dictation / Dictate": {
+      "hotkey": "⌃⌥⇧⌘↩"
+    },
+    "Dictation / Dictation History": {
+      "alias": "voice"
+    },
+    "Dictation / Get Last Transcription": {
+      "hotkey": "⌃⌥⇧⌘4"
+    },
+    "Downloads Manager / Paste Latest Download": {
+      "alias": "down",
+      "hotkey": "⌃⌥⇧⌘6"
+    },
+    "Emoji & Symbols / Search Emoji & Symbols": {
+      "hotkey": "⌃⌘Space"
+    },
+    "File Search / Ask Finder": {
+      "alias": "fin"
+    },
+    "File Search / Search Files": {
+      "alias": "file"
+    },
+    "Google Calendar / Ask Google Calendar": {
+      "alias": "cal"
+    },
+    "Google Chrome / Search Tabs": {
+      "alias": "ct"
+    },
+    "Navigation / Search Menu Bar Items": {
+      "alias": "menu"
+    },
+    "Quicklinks / Personal calendar": {
+      "alias": "pc"
+    },
+    "Quicklinks / Personal email": {
+      "alias": "pe"
+    },
+    "Quicklinks / Todo note": {
+      "alias": "todo"
+    },
+    "Quicklinks / downloads": {
+      "hotkey": "⌃⌥⇧⌘D"
+    },
+    "Raycast Notes / Raycast Notes": {
+      "alias": "notes"
+    },
+    "Raycast Notes / Search Notes": {
+      "alias": "sear"
+    },
+    "Remove Paywall / Remove Paywall": {
+      "alias": "free"
+    },
+    "Screen Awareness / Send Focused Window to AI": {
+      "hotkey": "⌘ ×2"
+    },
+    "Screenshots / Paste Latest Screenshot": {
+      "alias": "screen"
+    },
+    "Set Audio Device / Enforce Input Device": {
+      "alias": "lav"
+    },
+    "Set Audio Device / Enforce Output Device": {
+      "alias": "mac"
+    },
+    "Set Audio Device / Set Output Device": {
+      "alias": "out"
+    },
+    "Timers / Ask Timers": {
+      "alias": "timer"
+    },
+    "Timers / Start 15 Minute Timer": {
+      "alias": "tim15"
+    },
+    "Timers / Start 45 Minute Timer": {
+      "alias": "tim45"
+    },
+    "Window Management / Almost Maximize": {
+      "hotkey": "⇧⌥↑"
+    },
+    "Window Management / Left Half": {
+      "hotkey": "⇧⌃⌥⌘←"
+    },
+    "Window Management / Make Smaller": {
+      "hotkey": "⇧⌥↓"
+    },
+    "Window Management / Move to Next Display": {
+      "alias": "next"
+    },
+    "Window Management / Right Half": {
+      "hotkey": "⇧⌃⌥⌘→"
+    }
+  },
+  "dictation": {
+    "MicrophoneWarmMode": "off",
+    "UseSystemDefaultInput": false,
+    "allowEnterHotkey": "command-enter-escape",
+    "appContext": true,
+    "audioWhileRecording": null,
+    "autoDetectStyle": true,
+    "contextAwareInsertion": true,
+    "language": "en",
+    "outputAction": "paste",
+    "rewriteLevel": "light",
+    "sounds": true,
+    "submitAction": "disabled",
+    "submitKey": "enter"
+  },
+  "extensions": [
+    "Codely/google-chrome",
+    "EinLinuus/time-tracking",
+    "ThatNerd/timers",
+    "asubbotin/pomodoro",
+    "benvp/audio-device",
+    "ike-gg/clean-keyboard",
+    "itsmingjie/word-count",
+    "jag-k/dropover",
+    "koinzhang/menubar-weather",
+    "krzysztoff1/yabai",
+    "linear/linear",
+    "mattisssa/spotify-player",
+    "mooxl/coffee",
+    "notion/notion",
+    "raycast/model-context-protocol-registry",
+    "raycast/zoom",
+    "rolandleth/kill-process",
+    "tegola/remove-paywall",
+    "thomas/downloads-manager",
+    "thomas/google-calendar",
+    "thomas/visual-studio-code"
+  ],
+  "general": {
+    "appearance": "system",
+    "escapeKeyBehavior": "pop-back-or-close",
+    "escapeKeyClosesWindow": true,
+    "faviconProvider": null,
+    "globalHotkey": "⌥ ",
+    "hyperKeyCapsLockAction": "trigger_escape",
+    "hyperKeyCode": "caps_lock",
+    "hyperKeyDisplayShortcut": true,
+    "hyperKeyIncludeShift": true,
+    "navigationBindings": "emacs",
+    "openAtLogin": true,
+    "pageNavigationKeys": "square-brackets",
+    "popToRootTimeout": 90,
+    "rootSearchSensitivity": "medium",
+    "showFavoritesInCompactMode": true,
+    "showInMenuBar": false,
+    "themeDarkId": "bundled-raycast-dark",
+    "themeLightId": "bundled-raycast-light",
+    "uiZoom": 1,
+    "useSystemProxySettings": false,
+    "windowActivationBehavior": "move-to-active-space",
+    "windowMode": "expanded",
+    "windowPresentationMode": "active-screen"
+  },
+  "window-management": {
+    "cycleMode": "sizes",
+    "innerGap": 0,
+    "outerGap": 0,
+    "respectStageManager": false
+  }
+}

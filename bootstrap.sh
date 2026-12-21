@@ -141,6 +141,13 @@ if [ "$SKIP_SERVICES" = false ]; then
   launchctl bootout "gui/$(id -u)" "$btt_agent" 2>/dev/null || true
   launchctl bootstrap "gui/$(id -u)" "$btt_agent"
   echo "Loaded $btt_agent"
+
+  # Use the existing local Raycast MCP configuration, never a tracked token.
+  raycast_agent="$HOME/Library/LaunchAgents/com.apurva.raycast-export.plist"
+  cp "$REPO_DIR/launchagents/com.apurva.raycast-export.plist" "$raycast_agent"
+  launchctl bootout "gui/$(id -u)" "$raycast_agent" 2>/dev/null || true
+  launchctl bootstrap "gui/$(id -u)" "$raycast_agent"
+  echo "Loaded $raycast_agent"
 fi
 
 echo "Done."

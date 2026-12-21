@@ -7,6 +7,7 @@ tap "siddharthvaddem/openscreen"
 tap "sleuth-io/tap"
 tap "steipete/tap"
 tap "supabase/tap"
+brew "python"
 brew "openssl@3", link: true
 brew "bat"
 brew "duckdb"
