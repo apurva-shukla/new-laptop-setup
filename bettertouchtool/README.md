@@ -37,7 +37,7 @@ leave Auto Submit disabled. Test in an empty TextEdit document first.
 - Tap B while the recording pill is visible to finish and submit
   after the paste using ⌘Return in Codex and plain Return elsewhere.
   This can send messages or execute commands.
-- Without the pill, tap B once for Tab or twice within 300 ms for plain
+- Without the pill, tap B once for Tab or twice within 500 ms for plain
   Return, including in Codex. A single tap waits for that interval. A double
   tap sends only Return. Regular A and B keys still type letters.
 

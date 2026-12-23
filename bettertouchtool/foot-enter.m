@@ -65,7 +65,7 @@ static int idleTap(NSRunningApplication *app, BOOL test, const char *pending,
     int fd = open(pending, O_CREAT | O_EXCL | O_WRONLY, 0600);
     if (fd < 0) return 1;
     close(fd);
-    NSTimeInterval end = NSProcessInfo.processInfo.systemUptime + 0.300;
+    NSTimeInterval end = NSProcessInfo.processInfo.systemUptime + 0.500;
     while (NSProcessInfo.processInfo.systemUptime < end && access(twice, F_OK) != 0)
         usleep(5000);
     // Whichever wins (unlink or rename) decides the key at the deadline.
