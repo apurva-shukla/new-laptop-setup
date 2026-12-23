@@ -47,6 +47,25 @@ static void sendKey(CGKeyCode key, CGEventFlags flags) {
     }
 }
 
+// Send the delayed Tab only to the original application. Keep the down
+// and up events distinct, even when the pedal helper exits immediately.
+static int sendTab(NSRunningApplication *app) {
+    CGEventRef down = CGEventCreateKeyboardEvent(NULL, kVK_Tab, true);
+    CGEventRef up = CGEventCreateKeyboardEvent(NULL, kVK_Tab, false);
+    int result = 1;
+    if (down && up && app.isActive && !app.isTerminated) {
+        CGEventSetFlags(down, 0);
+        CGEventSetFlags(up, 0);
+        CGEventPostToPid(app.processIdentifier, down);
+        usleep(25000);
+        CGEventPostToPid(app.processIdentifier, up);
+        result = 0;
+    }
+    if (down) CFRelease(down);
+    if (up) CFRelease(up);
+    return result;
+}
+
 static CGEventFlags submitFlags(NSString *bundleID) {
     return [bundleID isEqualToString:@"com.openai.codex"] ? kCGEventFlagMaskCommand : 0;
 }
@@ -73,7 +92,8 @@ static int idleTap(NSRunningApplication *app, BOOL test, const char *pending,
     if (doubleTap && unlink(twice) != 0) return 1;
     if (!app || ![app isEqual:NSWorkspace.sharedWorkspace.frontmostApplication]) return 1;
     if (test) puts(doubleTap ? "would press Return" : "would press Tab");
-    else sendKey(doubleTap ? kVK_Return : kVK_Tab, 0);
+    else if (doubleTap) sendKey(kVK_Return, 0);
+    else return sendTab(app);
     return 0;
 }
 
