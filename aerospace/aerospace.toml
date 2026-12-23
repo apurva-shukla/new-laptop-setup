@@ -67,10 +67,10 @@ outer.right = 4
 [mode.main.binding]
 
 # focus / move window
-alt-j = 'focus --boundaries all-monitors-outer-frame --boundaries-action wrap-around-all-monitors left'
+alt-j = 'focus --boundaries workspace --boundaries-action wrap-around-the-workspace left'
 alt-k = 'focus --boundaries all-monitors-outer-frame down'
 alt-i = 'focus --boundaries all-monitors-outer-frame up'
-alt-l = 'focus --boundaries all-monitors-outer-frame --boundaries-action wrap-around-all-monitors right'
+alt-l = 'focus --boundaries workspace --boundaries-action wrap-around-the-workspace right'
 alt-shift-j = 'move left'
 alt-shift-k = 'move down'
 alt-shift-i = 'move up'
