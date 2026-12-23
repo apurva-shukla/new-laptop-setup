@@ -1,5 +1,5 @@
 // spacehud — a 2-second floating pill in the top-right corner that shows the
-// AeroSpace workspace you just switched to.
+// AeroSpace workspace, layout and focused app after a shortcut.
 //
 // Usage: spacehud <label> [hold-seconds]
 // Built into ./SpaceHUD.app/Contents/MacOS/spacehud (see build script).
@@ -11,7 +11,11 @@ import Darwin
 // Rapid workspace switching would otherwise stack pills on top of each other.
 let pidfile = "/tmp/aerospace-spacehud.pid"
 if let old = try? String(contentsOfFile: pidfile, encoding: .utf8),
-   let pid = pid_t(old.trimmingCharacters(in: .whitespacesAndNewlines)) {
+   let pid = pid_t(old.trimmingCharacters(in: .whitespacesAndNewlines)),
+   pid > 0, pid != getpid(),
+   let previous = NSRunningApplication(processIdentifier: pid),
+   let executable = previous.executableURL,
+   executable.resolvingSymlinksInPath() == Bundle.main.executableURL?.resolvingSymlinksInPath() {
     kill(pid, SIGTERM)
 }
 try? "\(ProcessInfo.processInfo.processIdentifier)\n"

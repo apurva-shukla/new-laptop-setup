@@ -8,17 +8,29 @@ event=${1:-check}
 hud="$HOME/.config/aerospace/SpaceHUD.app/Contents/MacOS/spacehud"
 
 show_layout() {
-    local label="$1"
-    case "$2" in
-        *_accordion) label="$1  ·  Accordion" ;;
-        *_tiles)     label="$1  ·  Tiling" ;;
+    local ws=${1:-} root=${2:-} app= label
+    # A binding and a workspace change can request the same pill. Let the
+    # latest event read focus after AeroSpace has finished moving windows.
+    echo "$$" > "$state/hud-request"
+    sleep 0.06
+    [[ $(cat "$state/hud-request") == "$$" ]] || return 0
+    if [[ -z $ws ]]; then
+        if ! read -r ws root app < <(aerospace list-windows --focused --format '%{workspace} %{workspace-root-container-layout} %{app-name}'); then
+            # Empty workspaces have no focused window.
+            read -r ws root < <(aerospace list-workspaces --focused --format '%{workspace} %{workspace-root-container-layout}')
+        fi
+    fi
+    label=$ws
+    case "$root" in
+        *_accordion) label+="  ·  Accordion" ;;
+        *_tiles)     label+="  ·  Tiling" ;;
     esac
+    if [[ -n $app ]]; then label+="  ·  $app"; fi
     if [[ -x "$hud" ]]; then exec "$hud" "$label"; fi
 }
 
-if [[ $event == manual ]]; then
-    read -r ws root < <(aerospace list-workspaces --focused --format '%{workspace} %{workspace-root-container-layout}')
-    show_layout "$ws" "$root"
+if [[ $event == shortcut ]]; then
+    show_layout
     exit 0
 fi
 
@@ -60,6 +72,10 @@ if [[ -n $target || -n $notice ]]; then
         else
             [[ $ws == "$notice" ]] || continue
         fi
-        show_layout "$ws" "$root"
+        if [[ $focused == true ]]; then
+            show_layout
+        else
+            show_layout "$ws" "$root"
+        fi
     done <<< "$spaces"
 fi

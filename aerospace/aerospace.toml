@@ -65,52 +65,53 @@ outer.right = 4
 "4-flex" = ['^DELL U2725QE$', 'main']
 
 [mode.main.binding]
+# Refresh SpaceHUD after every binding, even if the workspace stays the same.
 
 # focus / move window
-alt-j = 'focus --boundaries workspace --boundaries-action wrap-around-the-workspace left'
-alt-k = 'focus --boundaries all-monitors-outer-frame down'
-alt-i = 'focus --boundaries all-monitors-outer-frame up'
-alt-l = 'focus --boundaries workspace --boundaries-action wrap-around-the-workspace right'
-alt-shift-j = 'move left'
-alt-shift-k = 'move down'
-alt-shift-i = 'move up'
-alt-shift-l = 'move right'
+alt-j = ['focus --boundaries workspace --boundaries-action wrap-around-the-workspace left', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+alt-k = ['focus --boundaries all-monitors-outer-frame down', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+alt-i = ['focus --boundaries all-monitors-outer-frame up', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+alt-l = ['focus --boundaries workspace --boundaries-action wrap-around-the-workspace right', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+alt-shift-j = ['move left', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+alt-shift-k = ['move down', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+alt-shift-i = ['move up', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+alt-shift-l = ['move right', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
 
 # switch displays / send the focused window to the other display
-alt-period = 'focus-monitor --wrap-around next'
-alt-shift-period = 'move-node-to-monitor --focus-follows-window --wrap-around next'
+alt-period = ['focus-monitor --wrap-around next', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+alt-shift-period = ['move-node-to-monitor --focus-follows-window --wrap-around next', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
 
 # layouts: stack (accordion) <-> tiles while preserving monitor orientation
-alt-a = ['layout accordion', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" manual']
-alt-b = ['layout tiles', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" manual']
-alt-f = ['layout floating tiling', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" manual']
-alt-r = ['layout tiles horizontal vertical', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" manual']
-alt-shift-r = 'flatten-workspace-tree'
+alt-a = ['layout accordion', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+alt-b = ['layout tiles', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+alt-f = ['layout floating tiling', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+alt-r = ['layout tiles horizontal vertical', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+alt-shift-r = ['flatten-workspace-tree', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
 
 # resize focused window
-alt-minus = 'resize smart -50'
-alt-equal = 'resize smart +50'
+alt-minus = ['resize smart -50', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+alt-equal = ['resize smart +50', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
 
 # workspaces
-cmd-1 = 'workspace 1-left'
-cmd-2 = 'workspace 2-comms'
-cmd-3 = 'workspace 3-work'
-cmd-4 = 'workspace 4-flex'
+cmd-1 = ['workspace 1-left', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+cmd-2 = ['workspace 2-comms', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+cmd-3 = ['workspace 3-work', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+cmd-4 = ['workspace 4-flex', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
 # alt-shift like the directional move keys — cmd-shift-1/3/4 stay free for
 # Loom and macOS screenshots
-alt-shift-1 = 'move-node-to-workspace --focus-follows-window 1-left'
-alt-shift-2 = 'move-node-to-workspace --focus-follows-window 2-comms'
-alt-shift-3 = 'move-node-to-workspace --focus-follows-window 3-work'
-alt-shift-4 = 'move-node-to-workspace --focus-follows-window 4-flex'
+alt-shift-1 = ['move-node-to-workspace --focus-follows-window 1-left', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+alt-shift-2 = ['move-node-to-workspace --focus-follows-window 2-comms', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+alt-shift-3 = ['move-node-to-workspace --focus-follows-window 3-work', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+alt-shift-4 = ['move-node-to-workspace --focus-follows-window 4-flex', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
 
 # cycle through occupied workspaces (empty ones are skipped automatically)
-ctrl-left = 'list-workspaces --monitor focused --empty no | workspace --wrap-around --stdin prev'
-ctrl-right = 'list-workspaces --monitor focused --empty no | workspace --wrap-around --stdin next'
+ctrl-left = ['list-workspaces --monitor focused --empty no | workspace --wrap-around --stdin prev', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
+ctrl-right = ['list-workspaces --monitor focused --empty no | workspace --wrap-around --stdin next', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
 
 # jump back to the previously focused workspace
-alt-tab = 'workspace-back-and-forth'
+alt-tab = ['workspace-back-and-forth', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
 
-ctrl-alt-cmd-r = 'reload-config'
+ctrl-alt-cmd-r = ['reload-config', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" shortcut']
 
 # ── apps that live on a fixed workspace without switching focus ─────────
 
