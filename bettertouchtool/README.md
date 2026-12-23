@@ -35,20 +35,22 @@ leave Auto Submit disabled. Test in an empty TextEdit document first.
   calibrated, A first focuses the highlighted app. Tap A again to finish
   and review without moving focus.
 - Tap B while the recording pill is visible to finish and submit
-  after the paste. This can send messages or execute commands.
-- Without the pill, B submits immediately. In both cases B sends ⌘Return
-  in Codex and plain Return elsewhere. Regular A and B keys still type letters.
+  after the paste using ⌘Return in Codex and plain Return elsewhere.
+  This can send messages or execute commands.
+- Without the pill, tap B once for Tab or twice within 300 ms for plain
+  Return, including in Codex. A single tap waits for that interval. A double
+  tap sends only Return. Regular A and B keys still type letters.
 
 The helper recognizes Raycast's 120 × 36 point window at layer 101. If
-Raycast changes its UI, B may submit prematurely during recording.
-Check again after updates. Run `~/bin/foot-enter --test` for an idle check.
+Raycast changes its UI, B may use the idle actions during recording.
+Check again after updates. Run `~/bin/foot-enter --test-idle` for a dry run.
 For a recording test, temporarily append ` --test` to the BTT action.
-Test mode stops dictation but suppresses Return.
+Test mode stops dictation but suppresses Tab, Return and submission.
 
 During recording the helper waits up to 15 seconds for the pill to disappear,
 a clipboard change, and a stable change in the same focused text field.
-If focus moves or the field cannot be read, review the paste and press B
-manually. The helper exits after each press and does not save dictated text.
+If focus moves or the field cannot be read, review the paste and submit
+manually using the keyboard. The helper exits after each press and does not save dictated text.
 
 If you replace the pedal, re-record both FootSwitch shortcuts with the new
 pedal. Keep “Works on keyboards with same type as used for recording”

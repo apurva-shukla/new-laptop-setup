@@ -1,6 +1,7 @@
 // BTT launches this on a device-scoped B press. No resident keyboard monitor.
 #import <Cocoa/Cocoa.h>
 #import <sys/file.h>
+#import <Carbon/Carbon.h>
 
 static id attribute(id element, NSString *key) {
     CFTypeRef value = NULL;
@@ -37,9 +38,9 @@ static BOOL pill(pid_t pid) {
     return NO;
 }
 
-static void sendReturn(CGEventFlags flags) {
+static void sendKey(CGKeyCode key, CGEventFlags flags) {
     for (int down = 1; down >= 0; --down) {
-        CGEventRef event = CGEventCreateKeyboardEvent(NULL, 36, down);
+        CGEventRef event = CGEventCreateKeyboardEvent(NULL, key, down);
         CGEventSetFlags(event, flags);
         CGEventPost(kCGHIDEventTap, event);
         CFRelease(event);
@@ -54,17 +55,33 @@ static void submit(NSRunningApplication *app, BOOL test) {
     if (!app || ![app isEqual:NSWorkspace.sharedWorkspace.frontmostApplication]) return;
     CGEventFlags flags = submitFlags(app.bundleIdentifier);
     if (test) puts(flags ? "would press Command+Return" : "would press Return");
-    else sendReturn(flags);
+    else sendKey(kVK_Return, flags);
 }
 
-static int run(BOOL test) {
+// BTT launches one process per press. Only the first owns the gesture.
+// The second atomically renames its pending marker, never posts a key.
+static int idleTap(NSRunningApplication *app, BOOL test, const char *pending,
+                   const char *twice) {
+    int fd = open(pending, O_CREAT | O_EXCL | O_WRONLY, 0600);
+    if (fd < 0) return 1;
+    close(fd);
+    NSTimeInterval end = NSProcessInfo.processInfo.systemUptime + 0.300;
+    while (NSProcessInfo.processInfo.systemUptime < end && access(twice, F_OK) != 0)
+        usleep(5000);
+    // Whichever wins (unlink or rename) decides the key at the deadline.
+    BOOL doubleTap = unlink(pending) != 0;
+    if (doubleTap && unlink(twice) != 0) return 1;
+    if (!app || ![app isEqual:NSWorkspace.sharedWorkspace.frontmostApplication]) return 1;
+    if (test) puts(doubleTap ? "would press Return" : "would press Tab");
+    else sendKey(doubleTap ? kVK_Return : kVK_Tab, 0);
+    return 0;
+}
+
+static int run(BOOL test, BOOL idleTest, const char *pending, const char *twice) {
     pid_t ray = [NSRunningApplication runningApplicationsWithBundleIdentifier:
                  @"com.raycast.macos"].firstObject.processIdentifier;
     NSRunningApplication *app = NSWorkspace.sharedWorkspace.frontmostApplication;
-    if (!pill(ray)) {
-        submit(app, test);
-        return 0;
-    }
+    if (idleTest || !pill(ray)) return idleTap(app, test, pending, twice);
 
     id field = focus();
     NSString *before = fieldValue(field);
@@ -72,7 +89,7 @@ static int run(BOOL test) {
     NSInteger initial = board.changeCount;
     if (!pill(ray)) return 1;
     // The existing Dictate hotkey stops the recorder without submitting a draft.
-    sendReturn(kCGEventFlagMaskCommand | kCGEventFlagMaskAlternate |
+    sendKey(kVK_Return, kCGEventFlagMaskCommand | kCGEventFlagMaskAlternate |
                kCGEventFlagMaskControl | kCGEventFlagMaskShift);
     if (!before || !app) { puts("unreadable field: review manually"); return 1; }
 
@@ -104,10 +121,22 @@ static int run(BOOL test) {
 
 int main(int argc, char **argv) {
     @autoreleasepool {
-        // Ignore duplicate B presses until the first request finishes.
-        int fd = open(argv[0], O_RDONLY);
-        if (fd < 0 || flock(fd, LOCK_EX | LOCK_NB)) return 1;
+        BOOL idleTest = argc > 1 && strcmp(argv[1], "--test-idle") == 0;
+        BOOL test = idleTest || (argc > 1 && strcmp(argv[1], "--test") == 0);
+        NSString *base = [NSString stringWithUTF8String:argv[0]];
+        if (test) base = [base stringByAppendingString:@".test"];
+        const char *pending = [base stringByAppendingString:@".pending"].fileSystemRepresentation;
+        const char *twice = [base stringByAppendingString:@".double"].fileSystemRepresentation;
+        int fd = open(base.fileSystemRepresentation, O_RDONLY | O_CREAT, 0600);
+        if (fd < 0) return 1;
+        if (flock(fd, LOCK_EX | LOCK_NB)) {
+            if (errno != EWOULDBLOCK) return 1;
+            // No pending marker during dictation, so duplicates are ignored.
+            return rename(pending, twice) == 0 || errno == ENOENT ? 0 : 1;
+        }
+        unlink(pending);
+        unlink(twice);
         setbuf(stdout, NULL);
-        return run(argc > 1 && strcmp(argv[1], "--test") == 0);
+        return run(test, idleTest, pending, twice);
     }
 }
