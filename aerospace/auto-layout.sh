@@ -1,32 +1,65 @@
 #!/bin/bash
-# Only switch on count changes so Option-A/B can still override the layout.
+# A manual layout lasts until the window count changes or the space is revisited.
 set -eu
-export PATH="/opt/homebrew/bin:/usr/bin:/bin"
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 state="${TMPDIR:-/tmp}/aerospace-layout-$UID"
 mkdir -p -m 700 "$state"
-sleep 0.2 # let routing and floating rules finish
+event=${1:-check}
+hud="$HOME/.config/aerospace/SpaceHUD.app/Contents/MacOS/spacehud"
+
+show_layout() {
+    local label="$1"
+    case "$2" in
+        *_accordion) label="$1  ·  Accordion" ;;
+        *_tiles)     label="$1  ·  Tiling" ;;
+    esac
+    if [[ -x "$hud" ]]; then exec "$hud" "$label"; fi
+}
+
+if [[ $event == manual ]]; then
+    read -r ws root < <(aerospace list-workspaces --focused --format '%{workspace} %{workspace-root-container-layout}')
+    show_layout "$ws" "$root"
+    exit 0
+fi
+
+# Allow routing rules to finish before counting. Ignore superseded switches.
+target=
+if [[ $event == switch ]]; then
+    target=${AEROSPACE_FOCUSED_WORKSPACE:-}
+else
+    sleep 0.2
+fi
 windows=$(aerospace list-windows --all --format '%{workspace} %{window-layout} %{workspace-root-container-layout}')
+notice=
 for ws in 1-left 2-comms 3-work 4-flex; do
     count=0
     root=
     while read -r name layout mode; do
-        [[ $name == "$ws" && $layout != floating ]] || continue
-        count=$((count + 1))
+        [[ $name == "$ws" ]] || continue
         root=$mode
+        [[ $layout == floating ]] || count=$((count + 1))
     done <<< "$windows"
     previous=0
     if [[ -f "$state/$ws" ]]; then previous=$(cat "$state/$ws"); fi
-    [[ $count != "$previous" ]] || continue
-    if (( count > 2 )); then
-        if [[ $root != *_accordion ]]; then
-            aerospace layout --workspace "$ws" --root accordion
-            touch "$state/$ws.auto"
-        fi
-    elif [[ -f "$state/$ws.auto" ]]; then
-        if [[ $root == *_accordion ]]; then
-            aerospace layout --workspace "$ws" --root tiles
-        fi
-        rm -f "$state/$ws.auto"
+    [[ $count != "$previous" || $ws == "$target" ]] || continue
+    desired=tiles
+    if (( count > 2 )); then desired=accordion; fi
+    if [[ -n $root && $root != *_"$desired" ]]; then
+        aerospace layout --workspace "$ws" --root "$desired"
+        notice=$ws
     fi
     echo "$count" > "$state/$ws"
 done
+
+# Read back the actual mode, including for empty spaces and manual overrides.
+if [[ -n $target || -n $notice ]]; then
+    spaces=$(aerospace list-workspaces --all --format '%{workspace} %{workspace-root-container-layout} %{workspace-is-focused}')
+    while read -r ws root focused; do
+        if [[ -n $target ]]; then
+            [[ $ws == "$target" && $focused == true ]] || continue
+        else
+            [[ $ws == "$notice" ]] || continue
+        fi
+        show_layout "$ws" "$root"
+    done <<< "$spaces"
+fi

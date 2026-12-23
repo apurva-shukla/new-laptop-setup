@@ -36,12 +36,12 @@ after-startup-command = [
   'exec-and-forget pkill -x borders; /opt/homebrew/bin/borders active_color=0xff00ff00 inactive_color=0x00000000 width=6.0 style=round',
 ]
 
-# Flash the workspace name in the top-right corner for ~2s on every switch.
+# Flash the workspace name and layout in the top-right corner for ~2s on every switch.
 # The pill is a tiny Swift app; rebuild with ./build-spacehud.sh after edits.
 exec-on-workspace-change = [
   '/bin/bash',
   '-c',
-  '"$HOME"/.config/aerospace/SpaceHUD.app/Contents/MacOS/spacehud "$AEROSPACE_FOCUSED_WORKSPACE"',
+  'exec /bin/bash "$HOME/.config/aerospace/auto-layout.sh" switch',
 ]
 
 # Check again after a close, focus change or manual workspace move.
@@ -81,10 +81,10 @@ alt-period = 'focus-monitor --wrap-around next'
 alt-shift-period = 'move-node-to-monitor --focus-follows-window --wrap-around next'
 
 # layouts: stack (accordion) <-> tiles while preserving monitor orientation
-alt-a = 'layout accordion'
-alt-b = 'layout tiles'
-alt-f = 'layout floating tiling'
-alt-r = 'layout tiles horizontal vertical'
+alt-a = ['layout accordion', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" manual']
+alt-b = ['layout tiles', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" manual']
+alt-f = ['layout floating tiling', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" manual']
+alt-r = ['layout tiles horizontal vertical', 'exec-and-forget /bin/bash "$HOME/.config/aerospace/auto-layout.sh" manual']
 alt-shift-r = 'flatten-workspace-tree'
 
 # resize focused window
